@@ -1589,8 +1589,11 @@ function render(el) {
     h += '<div class="sec"><div class="lbl">\u0627\u0637\u0644\u0627\u0639\u0627\u062A \u0632\u06CC\u0633\u062A\u200C\u0628\u0648\u0645</div><dl style="margin:4px 0 0">';
     h += b.info.filter(([k]) => k !== "جانوران").map(([k, v]) => `<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
     h += "</dl></div>";
-    const animalInfo = b.info.find(([k]) => k === "جانوران");
-    if (animalInfo) h += `<div class="sec"><div class="lbl">جانوران</div><p style="margin:4px 0 0">${animalInfo[1]}</p></div>`;
+    if (b.info.some(([k]) => k === "جانوران")) {
+      h += '<div class="sec"><div class="lbl">جانوران</div><dl style="margin:4px 0 0">';
+      h += b.info.filter(([k]) => k === "جانوران").map(([k, v]) => `<div class="row"><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+      h += "</dl></div>";
+    }
     h += '<div class="note info">توضیحات این بخش بر پایهٔ کادرهای آموزشی پنج زیست‌بوم در درس ۵ خلاصه شده‌اند؛ مرزهای جغرافیایی تقریبی‌اند.</div>';
   }
   el.innerHTML = h;
