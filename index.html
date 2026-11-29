@@ -444,6 +444,16 @@ input{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radiu
  .samples .chip{font-size:11px;padding:2px 8px}
  .err{font-size:11px}
 }
+
+/* Desktop uses the same page layout as mobile; visualization internals remain unchanged. */
+@media(min-width:901px){
+ .top{padding:8px 12px}
+ .view{padding:12px}
+ .explore{grid-template-columns:1fr;height:auto;min-height:0}
+ .panel{overflow:visible}
+ .actions{grid-template-columns:1fr}
+ .wbody{padding:30px 14px 24px}
+}
 </style>
 </head>
 <body>
