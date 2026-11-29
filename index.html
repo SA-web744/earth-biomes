@@ -1793,8 +1793,8 @@ function setupCommand(form, source) {
     </div>
     <div class="samples" data-role="samples" aria-label="\u0646\u0642\u0627\u0637 \u0646\u0645\u0648\u0646\u0647"></div>\n    
     <div class="quick">
-      <button class="tool" type="button" data-nav="globe">\u0646\u0645\u0627\u06CC\u0634 \u0631\u0648\u06CC \u06A9\u0631\u0647\u0654 \u0633\u0647\u200C\u0628\u0639\u062F\u06CC</button>
-      <button class="tool" type="button" data-nav="map">\u0646\u0642\u0634\u0647\u0654 \u062F\u0648\u0628\u0639\u062F\u06CC \u062A\u0645\u0627\u0645\u200C\u0635\u0641\u062D\u0647</button>
+      ${source !== "globe" ? '<button class="tool" type="button" data-nav="globe">\u0646\u0645\u0627\u06CC\u0634 \u0631\u0648\u06CC \u06A9\u0631\u0647\u0654 \u0633\u0647\u200C\u0628\u0639\u062F\u06CC</button>' : ''}
+      ${source !== "map" ? '<button class="tool" type="button" data-nav="map">\u0646\u0642\u0634\u0647\u0654 \u062F\u0648\u0628\u0639\u062F\u06CC \u062A\u0645\u0627\u0645\u200C\u0635\u0641\u062D\u0647</button>' : ''}
       <button class="tool" type="button" data-nav="about">\u062F\u0627\u062F\u0647\u200C\u0647\u0627 \u0648 \u0645\u0646\u0627\u0628\u0639</button>
     </div>
     <div class="err" data-role="error" role="alert"></div>`;
