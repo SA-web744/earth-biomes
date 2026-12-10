@@ -1166,6 +1166,7 @@ async function createGlobe(host, hooks = {}) {
   controls.autoRotate = false;
   controls.autoRotateSpeed = 0.5;
   let autoSpin = true;
+  const rotationSpeedFactor = window.matchMedia("(max-width: 600px)").matches ? 0.45 : 1;
   const stopSpin = () => {
     autoSpin = false;
   };
@@ -1361,8 +1362,8 @@ async function createGlobe(host, hooks = {}) {
     const delta = previousFrameTime ? Math.min((now - previousFrameTime) / 1000, 0.05) : 1 / 30;
     previousFrameTime = now;
     time += delta;
-    if (autoSpin) earthGroup.rotation.y += 0.025 * delta;
-    if (autoSpin) clouds.rotation.y += 0.0075 * delta;
+    if (autoSpin) earthGroup.rotation.y += 0.025 * rotationSpeedFactor * delta;
+    if (autoSpin) clouds.rotation.y += 0.0075 * rotationSpeedFactor * delta;
     if (focus) {
       const cur = curDirection.copy(camera.position).normalize();
       if (cur.angleTo(focus) < 0.01) focus = null;
