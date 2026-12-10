@@ -1134,7 +1134,7 @@ __export(globe_exports, {
   lonLatToVec3: () => lonLatToVec3
 });
 import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { TrackballControls } from "three/addons/controls/TrackballControls.js";
 function lonLatToVec3(lon, lat, r = 1) {
   const a = lat * Math.PI / 180, o = lon * Math.PI / 180;
   return new THREE.Vector3(r * Math.cos(a) * Math.cos(o), r * Math.sin(a), -r * Math.cos(a) * Math.sin(o));
@@ -1155,9 +1155,10 @@ async function createGlobe(host, hooks = {}) {
   renderer.toneMappingExposure = 1.2;
   const canvas = renderer.domElement;
   host.appendChild(canvas);
-  const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = true;
-  controls.dampingFactor = 0.08;
+  const controls = new TrackballControls(camera, canvas);
+  controls.rotateSpeed = 2.0;
+  controls.staticMoving = true;
+  controls.noPan = true;
   controls.minDistance = 1.5;
   controls.maxDistance = 10;
   controls.enablePan = false;
@@ -1166,11 +1167,6 @@ async function createGlobe(host, hooks = {}) {
   let autoSpin = true;
   const stopSpin = () => {
     autoSpin = false;
-    controls.autoRotate = false;
-    // Keep the drag smooth, but clear residual damping as soon as the pointer is released.
-    controls.enableDamping = false;
-    controls.update();
-    controls.enableDamping = true;
   };
   controls.addEventListener("start", stopSpin);
   controls.addEventListener("end", stopSpin);
@@ -1428,10 +1424,6 @@ async function createGlobe(host, hooks = {}) {
     },
     stop() {
       renderer.setAnimationLoop(null);
-      // Clear any unfinished OrbitControls damping so it cannot jump on re-entry.
-      controls.enableDamping = false;
-      controls.update();
-      controls.enableDamping = true;
       previousFrameTime = 0;
       lastFrame = 0;
     },
