@@ -1156,7 +1156,7 @@ async function createGlobe(host, hooks = {}) {
   const canvas = renderer.domElement;
   host.appendChild(canvas);
   const controls = new OrbitControls(camera, canvas);
-  controls.enableDamping = false;
+  controls.enableDamping = true;
   controls.dampingFactor = 0.08;
   controls.minDistance = 1.5;
   controls.maxDistance = 10;
@@ -1355,7 +1355,7 @@ async function createGlobe(host, hooks = {}) {
   const turnQuaternion = new THREE.Quaternion();
   let previousFrameTime = 0;
   function animate(now = 0) {
-    if (now - lastFrame < 33) return;
+    if (now - lastFrame < 16) return;
     lastFrame = now;
     const delta = previousFrameTime ? Math.min((now - previousFrameTime) / 1000, 0.05) : 1 / 30;
     previousFrameTime = now;
@@ -1385,7 +1385,7 @@ async function createGlobe(host, hooks = {}) {
       ring.scale.setScalar(1 + k * 1.2);
       ring.material.opacity = 1 - k;
     }
-    if (autoSpin) controls.update();
+    controls.update();
     renderer.render(scene, camera);
   }
   function resize() {
