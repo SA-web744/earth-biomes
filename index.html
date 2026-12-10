@@ -1167,6 +1167,10 @@ async function createGlobe(host, hooks = {}) {
   const stopSpin = () => {
     autoSpin = false;
     controls.autoRotate = false;
+    // Keep the drag smooth, but clear residual damping as soon as the pointer is released.
+    controls.enableDamping = false;
+    controls.update();
+    controls.enableDamping = true;
   };
   controls.addEventListener("start", stopSpin);
   controls.addEventListener("end", stopSpin);
